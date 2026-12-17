@@ -1,0 +1,11 @@
+App(
+    appid="projector_ok",
+    name="Projector-TV OK",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="projector_ok_app",
+    fap_category="Infrared",
+    fap_version="1.0",
+    fap_description="Sends the OK/Enter button of all known projector and TV remotes (Flipper-IRDB), most common brands first.",
+    fap_icon="icon.png",
+    stack_size=4096,
+)

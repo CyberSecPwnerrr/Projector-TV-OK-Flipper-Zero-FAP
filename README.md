@@ -1,55 +1,55 @@
 # Projector/TV OK — LilyGo T-Embed (Flipper-Zero-ESP32-Port)
 
-**Nicht für den offiziellen Flipper Zero** — diese App ist für den
-[Flipper-Zero-ESP32-Port](https://github.com/Sor3nt/Flipper-Zero-ESP32-Port) auf dem
-**LilyGo T-Embed CC1101 (Plus)** gebaut und getestet.
+**Not for the official Flipper Zero** — this app is built and tested for the
+[Flipper-Zero-ESP32-Port](https://github.com/Sor3nt/Flipper-Zero-ESP32-Port) on the
+**LilyGo T-Embed CC1101 (Plus)**.
 
-Ein TV-B-Gone fürs Bestätigen: Die App sendet nacheinander die **OK/Enter/Select**-Taste
-aller Beamer- und/oder TV-Fernbedienungen aus [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB)
-(`Projectors/`, `TVs/`). Die häufigsten Marken kommen zuerst.
+A TV-B-Gone for confirming: the app sends the **OK/Enter/Select** button of all
+projector and/or TV remotes from [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB)
+(`Projectors/`, `TVs/`) one after another. Most common brands come first.
 
-Startbildschirm: mit dem Rad **Beamer (61)**, **TV (102)** oder **Beamer + TV (163)** wählen, Klick startet.
+Start screen: use the wheel to pick **Projectors (61)**, **TVs (102)** or **Projectors + TVs (163)**, click to start.
 
-Ziel-Firmware: [Flipper-Zero-ESP32-Port](https://github.com/Sor3nt/Flipper-Zero-ESP32-Port)
-auf dem LilyGo T-Embed CC1101 (Plus).
+Target firmware: [Flipper-Zero-ESP32-Port](https://github.com/Sor3nt/Flipper-Zero-ESP32-Port)
+on the LilyGo T-Embed CC1101 (Plus).
 
 ## Installation
-`dist/projector_ok.fap` nach `/ext/apps/Infrared/` auf die SD-Karte kopieren
-(z. B. per USB-Storage, Web-Filesystem oder qT-Embed).
+Copy `dist/projector_ok.fap` (see [Releases](../../releases)) to `/ext/apps/Infrared/`
+on the SD card (e.g. via USB storage, the web filesystem, or qT-Embed).
 
-## Bedienung (T-Embed)
-| Eingabe | Wirkung |
+## Controls (T-Embed)
+| Input | Effect |
 |---|---|
-| Rad drehen (Startbildschirm) | Beamer / TV / Beide wählen |
-| Rad klicken (OK) | Start / Pause / Weiter (nach dem Ende: von vorn) |
-| Rad lange drücken | (pausiert) angezeigten Code nochmal senden |
-| Rad drehen | läuft: Pause zwischen Codes ändern (40–2500 ms, Standard 250 ms); pausiert: vorheriger/nächster Code |
-| Seitentaste (Back) | läuft: Pause; pausiert/fertig: zurück zum Startbildschirm; dort: beenden. Lang: beenden |
+| Turn wheel (start screen) | Select Projectors / TVs / Both |
+| Click wheel (OK) | Start / Pause / Resume (restarts from the top after the end) |
+| Long-press wheel | (while paused) resend the shown code |
+| Turn wheel | running: change pause between codes (40–2500 ms, default 250 ms); paused: previous/next code |
+| Side button (Back) | running: pause; paused/finished: back to start screen; there: exit. Long press: exit |
 
-Pausieren lässt den **zuletzt gesendeten** Code auf dem Display stehen: Reagiert der
-Beamer, sofort pausieren – dann sieht man Marke/Code und kann ihn mit langem Klick wiederholen.
+Pausing leaves the **last sent** code on the display: if the projector reacts,
+pause immediately — then you can see the brand/code and repeat it with a long click.
 
-Der IR-Ausgang (interne LED oder externer Pin) folgt *Infrared → Settings* der Firmware.
+The IR output (internal LED or external pin) follows the firmware's *Infrared → Settings*.
 
-## Reihenfolge
-**Beamer:** Epson, BenQ, Optoma, ViewSonic, Sony, NEC, Panasonic, LG, Canon, Maxell, Casio, InFocus,
-Vivitek, Samsung, Sharp, Philips, Eiki, Promethean, SMART, dann Budget-Heimbeamer
-(Yaber, Vankyo, Anker, WiMiUS, Wanbo, …), dann der Rest alphabetisch, „BrandUnknown“ zuletzt.
-Innerhalb einer Marke: echte OK/Enter-Namen vor Select/Center, dann Codes, die in mehr
-Fernbedienungen vorkommen. Doppelte Codes werden nur einmal gesendet
-(101 Tasten → 61 Codes, 39 Marken). Acer hat in der IRDB keine OK-Taste.
+## Order
+**Projectors:** Epson, BenQ, Optoma, ViewSonic, Sony, NEC, Panasonic, LG, Canon, Maxell, Casio, InFocus,
+Vivitek, Samsung, Sharp, Philips, Eiki, Promethean, SMART, then budget home projectors
+(Yaber, Vankyo, Anker, WiMiUS, Wanbo, …), then the rest alphabetically, "BrandUnknown" last.
+Within a brand: real OK/Enter names before Select/Center, then codes shared by more
+remotes. Duplicate codes are sent only once
+(101 buttons → 61 codes, 39 brands). Acer has no OK button in the IRDB.
 
-**TV:** Samsung, LG, TCL, Hisense, Sony, Xiaomi, Philips, Panasonic, Sharp, Toshiba, Vizio,
-Grundig, Telefunken, Hitachi, JVC, RCA, …, Rest alphabetisch (331 Tasten → 102 Codes, 54 Marken).
+**TVs:** Samsung, LG, TCL, Hisense, Sony, Xiaomi, Philips, Panasonic, Sharp, Toshiba, Vizio,
+Grundig, Telefunken, Hitachi, JVC, RCA, …, rest alphabetically (331 buttons → 102 codes, 54 brands).
 
-## Neu bauen
+## Building
 ```sh
-# Signale aus aktueller IRDB erzeugen
+# Generate signals from the current IRDB
 python3 tools/gen_signals.py <Flipper-IRDB> signals.h
-# Ordner nach <Flipper-Zero-ESP32-Port>/applications_user/projector_ok kopieren, dann dort:
+# Copy the folder to <Flipper-Zero-ESP32-Port>/applications_user/projector_ok, then from there:
 ./buildFap.sh applications_user/projector_ok   # -> build_t_embed/fap/projector_ok.fap
 ```
-Wichtig: gegen das **Release, das auf dem Gerät läuft** bauen (z. B. Tag `v2.0.0`), nicht gegen den
-neuesten `main`-Stand – sonst fehlen Firmware-Funktionen und die App stürzt beim Öffnen ab.
-(Benötigt ESP-IDF v5.4.1 und einmal `idf.py ... reconfigure` für `build_t_embed`, siehe
-`buildAndFlash_T-Embed.sh`.) Markenreihenfolge und Tastennamen stehen oben in `tools/gen_signals.py`.
+Important: build against the **release running on the device** (e.g. tag `v2.0.0`), not the
+latest `main` — otherwise firmware functions are missing and the app crashes on open.
+(Requires ESP-IDF v5.4.1 and one `idf.py ... reconfigure` for `build_t_embed`, see
+`buildAndFlash_T-Embed.sh`.) Brand order and button names are at the top of `tools/gen_signals.py`.

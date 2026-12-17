@@ -4,6 +4,12 @@
 [Flipper-Zero-ESP32-Port](https://github.com/Sor3nt/Flipper-Zero-ESP32-Port) on the
 **LilyGo T-Embed CC1101 (Plus)**.
 
+**Use case:** if your TV or projector supports Miracast, you can connect to it from your
+phone/laptop via Samsung Smart View or Miracast — but mirroring only starts once you confirm
+the "Allow screen mirroring?" prompt on the TV/projector itself. This app sends the OK button
+of your device's remote blindly, so you can accept that prompt without having the original
+remote at hand.
+
 A TV-B-Gone for confirming: the app sends the **OK/Enter/Select** button of all
 projector and/or TV remotes from [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB)
 (`Projectors/`, `TVs/`) one after another. Most common brands come first.

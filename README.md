@@ -1,4 +1,8 @@
-# Projector/TV OK
+# Projector/TV OK — LilyGo T-Embed (Flipper-Zero-ESP32-Port)
+
+**Nicht für den offiziellen Flipper Zero** — diese App ist für den
+[Flipper-Zero-ESP32-Port](https://github.com/Sor3nt/Flipper-Zero-ESP32-Port) auf dem
+**LilyGo T-Embed CC1101 (Plus)** gebaut und getestet.
 
 Ein TV-B-Gone fürs Bestätigen: Die App sendet nacheinander die **OK/Enter/Select**-Taste
 aller Beamer- und/oder TV-Fernbedienungen aus [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB)

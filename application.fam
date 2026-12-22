@@ -1,11 +1,14 @@
 App(
     appid="projector_ok",
-    name="Projector-TV OK",
+    name="Projector-TV Remote",
     apptype=FlipperAppType.EXTERNAL,
     entry_point="projector_ok_app",
+    requires=["gui", "storage", "notification"],
     fap_category="Infrared",
-    fap_version="1.0",
-    fap_description="Sends the OK/Enter button of all known projector and TV remotes (Flipper-IRDB), most common brands first.",
+    fap_version="2.0",
+    fap_author="Cybersecpwnerrr, HDMI1online",
+    fap_description="Cycles IR codes for projectors, TVs, soundbars and more",
     fap_icon="icon.png",
+    fap_file_assets="files",
     stack_size=4096,
 )

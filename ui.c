@@ -8,9 +8,9 @@ static const char* const btn_names[BTN_COUNT] =
     {"OK", "Power", "Mute", "Vol +", "Vol -", "Source", "Menu", "Back", "Up", "Down", "Left", "Right"};
 static const char* const speed_names[] =
     {"40ms", "80ms", "150ms", "250ms", "400ms", "600ms", "1s", "1.5s", "2.5s"};
-static const char* const out_names[] = {"Auto", "Internal", "Ext A7"};
+static const char* const out_names[] = {"Auto", "Internal", "Ext A7 (p2)"};
 static const char* const labels[MENU_COUNT] =
-    {"Target", "Button", "Delay", "Repeat", "Loop", "IR out", "Start", "Credits"};
+    {"Target", "Button", "IR", "Delay", "Repeat", "Loop", "Start", "Credits"};
 
 static void draw_menu(Canvas* c, const View* v) {
     char buf[32];

@@ -19,10 +19,10 @@ typedef enum {
 typedef enum {
     MenuTarget,
     MenuButton,
+    MenuOutput,
     MenuSpeed,
     MenuRepeat,
     MenuLoop,
-    MenuOutput,
     MenuStart,
     MenuAbout,
 } MenuItem;

@@ -29,6 +29,9 @@ ufbt launch
 
 To only build, run `ufbt`. Copy `dist/projector_ok.fap` to `SD/apps/Infrared/`.
 
+# Use case 
+If your TV or projector supports Miracast, you can connect to it from your phone or laptop via Samsung Smart View or Miracast. However, mirroring only starts once you confirm the "Allow screen mirroring?" prompt on the TV/projector itself. This app blindly sends the OK button signal from known remote controls, allowing you to accept that prompt without having the original remote at hand.
+
 ## How to use
 
 1. Open **Apps > Infrared > Projector-TV Remote**.

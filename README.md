@@ -1,25 +1,37 @@
-# Projector/TV Remote for Flipper Zero
+# Projector / TV Remote for Flipper Zero
 
-A Flipper Zero `.fap` that sends infrared codes for projectors, TVs and other devices one after another until yours reacts.
+A Flipper Zero application (`.fap`) that cycles through infrared codes for projectors, TVs, and other devices until the target device responds.
 
-Originally made from [HDMI1online/projector_ok](https://github.com/HDMI1online/projector_ok), which was built for the ESP32 port on the LilyGo T-Embed. This version is improved and runs on the Flipper Zero.
+Originally based on [HDMI1online/projector_ok](https://github.com/HDMI1online/projector_ok), developed for the ESP32 port on the LilyGo T-Embed. This version has been adapted for the Flipper Zero.
 
-> **Not tested yet.** The code compiles against the official firmware headers, but it has not been built with `ufbt` or run on a Flipper Zero.
+> **Status: Untested.** The code is written against the official firmware headers but has not yet been built with `ufbt` or tested on a physical Flipper Zero.
 
-![Menu (rendered on a computer)](docs/menu.png)
+![Menu](docs/menu.png)
 
 ## Features
 
-- Projectors, TVs, soundbars, streaming boxes, cable boxes, DVD/Blu-ray
-- OK, Power, Mute, Volume, Source, Menu, Back and arrow buttons (not every device has every button)
-- Internal IR or an external IR module
-- Adjustable delay, repeat and loop
-- Jump between brands and save a working code
-- Remembers your settings
+- Supports projectors, TVs, soundbars, streaming boxes, cable boxes, DVD and Blu-ray players.
+- Sends common remote commands, including Power, OK, Mute, Volume, Source, Menu, Back, and directional buttons.
+- Supports the internal IR LED and compatible external IR modules.
+- Adjustable sending delay, repeat, and loop settings.
+- Navigate between brands and available infrared codes.
+- Save working codes for later use.
+- Remembers application settings between sessions.
 
-## Install
+Available commands depend on the target device and its supported infrared codes.
 
-You need [ufbt](https://pypi.org/project/ufbt/) and a Flipper Zero connected by USB. Close qFlipper first.
+## Installation
+
+### Requirements
+
+- Flipper Zero
+- USB connection
+- Python
+- [ufbt](https://pypi.org/project/ufbt/)
+
+Close qFlipper before building or launching the application.
+
+### Build and launch
 
 ```sh
 pip install ufbt
@@ -27,22 +39,47 @@ cd projector_ok
 ufbt launch
 ```
 
-To only build, run `ufbt`. Copy `dist/projector_ok.fap` to `SD/apps/Infrared/`.
+### Build only
 
-# Use case 
-If your TV or projector supports Miracast, you can connect to it from your phone or laptop via Samsung Smart View or Miracast. However, mirroring only starts once you confirm the "Allow screen mirroring?" prompt on the TV/projector itself. This app blindly sends the OK button signal from known remote controls, allowing you to accept that prompt without having the original remote at hand.
+```sh
+ufbt
+```
 
-## How to use
+The compiled application will be available at:
+
+```text
+dist/projector_ok.fap
+```
+
+Copy the file to the following directory on the Flipper Zero SD card:
+
+```text
+SD/apps/Infrared/projector_ok.fap
+```
+
+## Use Case: Miracast Confirmation
+
+Some TVs and projectors support wireless screen mirroring through Miracast or features such as Samsung Smart View.
+
+Starting a mirroring session may require confirmation through an "Allow screen mirroring?" prompt displayed on the TV or projector.
+
+When the original remote is unavailable, this application can cycle through known infrared codes for the OK button in an attempt to accept the prompt.
+
+This depends on the device using a supported infrared code for confirmation. It will not work with every display.
+
+## Usage
 
 1. Open **Apps > Infrared > Projector-TV Remote**.
-2. Pick **Target** and **Button** with Left/Right.
-3. Pick **IR**:
-   - **Auto**: uses an external module if one is detected, otherwise the internal LED
-   - **Internal**: the Flipper's own IR LED
-   - **Ext A7 (p2)**: external module with its signal on GPIO pin 2 (A7)
-4. Point the Flipper at the device, select **Start** and press OK.
-5. When the device reacts, press OK to pause. Step back with Left and resend with Up until you find the right code.
-6. Press Down to save it.
+2. Select **Target** and **Button** using Left and Right.
+3. Select the IR output:
+   - **Auto**: Uses an external module if detected; otherwise uses the internal IR LED.
+   - **Internal**: Uses the Flipper Zero's built-in IR LED.
+   - **Ext A7 (p2)**: Uses an external module connected to GPIO pin 2 (A7).
+4. Point the Flipper Zero at the target device.
+5. Select **Start** and press OK to begin sending codes.
+6. When the device responds, press OK to pause.
+7. Use Left or Right to navigate through codes. Press Up to resend the selected code.
+8. Press Down to save a working code.
 
 ## Controls
 
@@ -51,17 +88,25 @@ If your TV or projector supports Miracast, you can connect to it from your phone
 | Menu | Up / Down | Select row |
 | Menu | Left / Right | Change value |
 | Menu | OK | Start or open Credits |
-| Sending | OK or Back | Pause |
-| Sending | Left / Right | Shorter / longer delay |
+| Sending | OK / Back | Pause |
+| Sending | Left / Right | Decrease / increase delay |
 | Paused | Left / Right | Previous / next code |
 | Paused | Hold Left / Right | Previous / next brand |
-| Paused | Up | Send shown code again |
-| Paused | Down or hold OK | Save to `SD/infrared/Projector_OK_Saved.ir` |
+| Paused | Up | Resend selected code |
+| Paused | Down / Hold OK | Save selected code |
 | Paused | OK | Resume |
-| Paused | Back | Menu |
-| Any | Hold Back | Exit |
+| Paused | Back | Return to menu |
+| Any screen | Hold Back | Exit application |
 
-## Rebuild the code database
+Saved codes are written to:
+
+```text
+SD/infrared/Projector_OK_Saved.ir
+```
+
+## Rebuilding the Code Database
+
+The infrared database can be regenerated using [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB).
 
 ```sh
 git clone https://github.com/Lucaslhm/Flipper-IRDB
@@ -70,8 +115,12 @@ python3 tools/gen_db.py Flipper-IRDB files/db
 
 ## Credits
 
-- Cybersecpwnerrr (Flipper Zero Fap)
-- HDMI1online (Esp32 Port T Embed)
-- IR codes: [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB), license in `docs/`
+- **CyberSecPwnerrr** - Flipper Zero application and port.
+- **HDMI1online** - Original ESP32 implementation for the LilyGo T-Embed.
+- **Flipper-IRDB contributors** - Infrared code database.
 
-Use it only on devices you own or are allowed to control.
+See `docs/` for the applicable database license information.
+
+## Disclaimer
+
+Use this application only with devices you own or have explicit permission to control. Only use infrared commands in accordance with applicable laws and the rules governing the devices you operate.

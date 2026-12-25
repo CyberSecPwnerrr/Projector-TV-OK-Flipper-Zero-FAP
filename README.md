@@ -6,7 +6,9 @@ Originally based on [HDMI1online/projector_ok](https://github.com/HDMI1online/pr
 
 > **Status: Tested and working.** Confirmed to work on Momentum Firmware, official Flipper Zero firmware, and Unleashed. build with `ufbt` .
 
-![Menu](docs/menu.png)
+<p align="center">
+  <img src="docs/menu.gif" alt="Projector / TV Remote menu demonstration" width="320" />
+</p>
 
 ## Features
 

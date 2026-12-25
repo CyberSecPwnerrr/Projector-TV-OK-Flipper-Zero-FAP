@@ -4,7 +4,7 @@ A Flipper Zero application (`.fap`) that cycles through infrared codes for proje
 
 Originally based on [HDMI1online/projector_ok](https://github.com/HDMI1online/projector_ok), developed for the ESP32 port on the LilyGo T-Embed. This version has been adapted for the Flipper Zero.
 
-> **Status: Untested.** The code is written against the official firmware headers but has not yet been built with `ufbt` or tested on a physical Flipper Zero.
+> **Status: Tested and working.** Confirmed to work on Momentum Firmware, official Flipper Zero firmware, and Unleashed. build with `ufbt` .
 
 ![Menu](docs/menu.png)
 
